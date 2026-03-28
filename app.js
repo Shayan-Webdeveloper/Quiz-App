@@ -44,15 +44,14 @@ let percent = 0;
 function startQuiz() {
      currQuesind = 0;
      percent = 0;
-     nextbtn.textContent = 'Next'
      showQues()
 }
 function showQues() {
-     resetState()
+     resetState();
      let currQues = ques[currQuesind]
      let quesNo = currQuesind + 1;
      quesElement.innerHTML = quesNo + "." + currQues.question;
-     currQues.answers.forEach(answer => {
+     currQues.answers.forEach(function(answer) {
           let btn = document.createElement("button");
           btn.innerHTML = answer.text;
           btn.classList.add("btn")
@@ -63,16 +62,12 @@ function showQues() {
           btn.addEventListener("click", selectAns)
      })
 }
-
-
-
 function resetState() {
      nextbtn.style.display = "none"
      while(ansbtn.firstChild) {
           ansbtn.removeChild(ansbtn.firstChild);
      }
 }
-
 function selectAns(e) {
      let selectedbtn = e.target;
      let isCorrect = selectedbtn.dataset.correct === "true";
@@ -83,23 +78,22 @@ function selectAns(e) {
      else {
           selectedbtn.classList.add("incorrect")
      }
-     Array.from(ansbtn.children).forEach(button => {
+     Array.from(ansbtn.children).forEach(function(button) {
           if (button.dataset.correct === "true"){
                button.classList.add("correct")
           }
           button.disabled = true;
-
      })
      nextbtn.style.display = "block"
 }
-
-function showPercent() {
-     resetState();
-     quesElement.innerHTML = `You scored ${percent} out of ${ques.length}!`;
-     nextbtn.innerHTML = "Play Again"
-     nextbtn.style.display = 'block'
-}
-
+nextbtn.addEventListener("click", function() {
+     if(currQuesind < ques.length){
+          handleNextBtn()
+     }
+     else{
+          startQuiz()
+     }
+})
 function handleNextBtn() {
      currQuesind++;
      if(currQuesind < ques.length) {
@@ -109,14 +103,10 @@ function handleNextBtn() {
           showPercent()
      }
 }
-
-nextbtn.addEventListener("click", ()=>{
-     if(currQuesind < ques.length){
-          handleNextBtn()
-     }
-     else{
-          startQuiz()
-     }
-})
-
+function showPercent() {
+     resetState();
+     quesElement.innerHTML = `You scored ${percent} out of ${ques.length}!`;
+     nextbtn.innerHTML = "Play Again"
+     nextbtn.style.display = 'block'
+}
 startQuiz()
